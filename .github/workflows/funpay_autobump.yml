@@ -1,0 +1,26 @@
+name: FunPay Auto-Bump
+
+on:
+  schedule:
+    # Runs every 4 hours (FunPay raise cooldown is typically 4 hours)
+    - cron: "0 */4 * * *"
+  workflow_dispatch:
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r autobump/requirements.txt
+
+      - name: Run FunPay Auto-Bump
+        env:
+          FUNPAY_GOLDEN_KEY: ${{ secrets.FUNPAY_GOLDEN_KEY }}
+        run: python autobump/autobump.py
