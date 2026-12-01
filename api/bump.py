@@ -6,6 +6,7 @@ Protected by BUMP_SECRET query param (?secret=...) or header (X-Bump-Secret).
 import json
 import os
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from http.server import BaseHTTPRequestHandler
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -44,9 +45,8 @@ def run_bump() -> tuple[int, dict]:
     if not nodes:
         return 200, {"ok": True, "user_id": user_id, "raised": [], "message": "No active lots"}
 
-    results = []
-    for node_id in nodes:
-        results.append(raise_node(session, node_id, csrf_token))
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        results = list(pool.map(lambda nid: raise_node(session, nid, csrf_token), nodes))
 
     return 200, {"ok": True, "user_id": user_id, "raised": results}
 

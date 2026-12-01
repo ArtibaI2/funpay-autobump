@@ -1,30 +1,33 @@
 # Project Map — OnlyFunPay
 
-**Профиль FunPay:** `Artiba4548` (ID `20869116`) — старые 57 лотов удалены, рейтинг `4.2` (3 негативных отзыва к возврату на `80 ₽`: `1★` Roblox `30 ₽`, `1★` Discord `40 ₽`, `4★` Minecraft `10 ₽`).
+**Профиль FunPay:** `Artiba4548` (ID `20869116`) — **57 активных лотов** (20 базовых + 37 новых по всем 10 нишам из `top50_best_products.md`), охватывают **22 категории (`node_id`)**.
 
-## Активные лоты (5 шт.)
-1. **Набор Telegram-ботов 3-в-1 (Python):** `https://funpay.com/lots/offer?id=83723280`
-   - Раздел: `Telegram → Прочее` (`node_id=1392`, `game_id=224`)
-   - Цена: `198.33 ₽` для покупателя, автовыдача `50` шт., архив: `https://files.catbox.moe/e4iq6m.zip`
-2. **Мега-пак 120+ промптов (ChatGPT / Claude / Midjourney / Flux) + гайд:** `https://funpay.com/lots/offer?id=83729330`
-   - Раздел: `ChatGPT → Прочее` (`node_id=1356`, `game_id=334`)
-   - Цена: `152.75 ₽` для покупателя, автовыдача `50` шт., архив: `https://files.catbox.moe/xhf5sk.zip`
-3. **1 запрос к нейросети Gemini (ответ в чат):** `https://funpay.com/lots/offer?id=83745691` (`17.41 ₽`, `Gemini → Услуги`, `node_id=4093`)
-4. **5 запросов к нейросети Gemini (ответ в чат):** `https://funpay.com/lots/offer?id=83745702` (`52.24 ₽`, `Gemini → Услуги`, `node_id=4093`)
-5. **10 запросов к нейросети Gemini (ответ в чат):** `https://funpay.com/lots/offer?id=83745712` (`87.07 ₽`, `Gemini → Услуги`, `node_id=4093`)
+## Активные лоты (57 шт.)
 
-## Автоподнятие и ИИ-автоответчик
-- **Vercel + cron-job.org (облачный автобамп 24/7):**
-  - Эндпоинт: `https://funpay-autobump.vercel.app/api/bump?secret=artiba_bump_2026` (охватывает `node_id` `1356`, `1392`, `4093`).
-  - Планировщик: `cron-job.org` — задача `FunPay Auto-Bump` (`0 * * * *`, статус **Active**).
-- **Локальный автобамп:** `autobump/autobump_local.ps1` + `autobump/autobump_local.bat` (ключ в `autobump/key.txt`, в `.gitignore`).
-- **ИИ-автоответчик в чат FunPay:** `ai_responder/responder.ps1` + `ai_responder/responder.bat` (запущен в фоне; использует `gemini-3.8-flash` / `gemini-flash-lite-latest` / `gemma-4-31b-it`; ключ в `ai_responder/gemini_key.txt`, в `.gitignore`).
+### Базовые продукты и фарм отзывов (20 шт.)
+- **Основные (10 шт.):** Набор Telegram-ботов 3-в-1 (`95.73 ₽`, `1392`), Личный ИИ-бот Gemini (`71.50 ₽`, `1392`), Discord ИИ-бот + Тикеты + Автомод (`197.91 ₽`, `924`), Вайбкодинг 3-в-1 (`155.01 ₽`, `4444`), Мега-пак 120+ промптов (`23.22 ₽`, `1356`), 1/5/10 запросов к Gemini (`4093`), Аренда Rust 12ч/24ч (`250`).
+- **Промокоды Roblox (~5 ₽, 10 шт.):** Blox Fruits (`1155`), Fisch (`2932`), Rivals (`2644`), Anime Vanguards (`2715`), Bee Swarm Simulator (`2635`), Blade Ball (`1969`), Blue Lock Rivals (`3049`), Anime Last Stand (`2933`), King Legacy (`1157`), Roblox DTI (`874`).
+
+### Новые лоты по 10 нишам (37 шт., `catalog/` + услуги)
+1. **Ниша 1 (ИИ и вайбкодинг):** MCP-серверы (`69 ₽`, `4187`), n8n воркфлоу (`99 ₽`, `4475`), ИИ-виджет для сайта (`79 ₽`, `4187`), Telegram Gemini Vision бот (`149 ₽`, `1392`).
+2. **Ниша 2 (Telegram-боты и Mini-Apps):** Магазин цифровых товаров (`149 ₽`, `1392`), Бот оплаты Telegram Stars (`199 ₽`, `1392`), Платный канал по подписке (`149 ₽`, `1392`), Mini App витрина (`179 ₽`, `4175`), Установка бота 24/7 (`69 ₽`, `1392`).
+3. **Ниша 3 (Discord):** Тикет-бот с транскриптами (`199 ₽`, `924`), Бот модерации (`179 ₽`, `924`), Клановый сервер + скрипт (`149 ₽`, `924`), Связка Minecraft–Discord (`249 ₽`, `924`).
+4. **Ниша 4 (Веб и лендинги):** Сайт-витрина (`79 ₽`, `4187`), Вёрстка лендинга HTML/CSS (`299 ₽`, `4175`), React+Vite+Tailwind стартер (`349 ₽`, `4175`), Форма в Telegram (`79 ₽`, `4187`), Бандл 10 лендингов (`249 ₽`, `4175`).
+5. **Ниша 5 (Notion, Sheets, Excel):** Notion API скрипт (`99 ₽`, `4475`), Notion Freelancer OS (`129 ₽`, `4475`), Excel/CSV Python-клинер (`79 ₽`, `4187`), Google Apps Script → Telegram (`79 ₽`, `4187`), Юнит-экономика (`149 ₽`, `4187`).
+6. **Ниша 6 (Игры и серверы):** Luau-скрипты Roblox Studio (`99 ₽`, `4187`), Конфиг сервера Rust (`149 ₽`, `888`).
+7. **Ниша 7 (Видео и стриминг):** Монтаж Shorts/Reels (`149 ₽`, `705`), Оформление канала (`139 ₽`, `705`), Whisper субтитры + кроп 9:16 (`149 ₽`, `4187`), OBS оверлеи (`139 ₽`, `705`).
+8. **Ниша 8 (Python и VPS):** Web-парсер в CSV/Excel (`129 ₽`, `4187`), Локальный PDF-инструмент (`149 ₽`, `4187`), Bash-скрипты Ubuntu VPS (`149 ₽`, `3736`), Монитор цен → Telegram (`199 ₽`, `4187`).
+9. **Ниша 9 (Игровой сервис Rust):** Напарник на 1 час (`49 ₽`, `888`), Обучение Rust (`199 ₽`, `888`), Настройка/оптимизация ПК (`199 ₽`, `888`).
+10. **Ниша 10 (B2B/Автоматизация):** Облачный автобамп FunPay для Vercel (`249 ₽`, `4187`).
+
+## Облачная автоматизация 24/7 (Vercel + cron-job.org)
+- **Автоподнятие лотов:** `https://funpay-autobump.vercel.app/api/bump?secret=artiba_bump_2026` — оптимизировано: парсит все 22 `node_id` напрямую со страницы профиля за 1 запрос и поднимает параллельно (`ThreadPoolExecutor`).
+- **ИИ-автоответчик Gemini в чат заказов:** `https://funpay-autobump.vercel.app/api/respond?secret=artiba_bump_2026`.
 
 ## Структура файлов (`d:\OnlyFunPay`)
-- `GEMINI.md` — обязательные правила проекта (включая соблюдение правил FunPay).
-- `PROJECT_MAP.md` — текущая карта проекта (обновляется в конце каждой задачи).
-- `api/bump.py`, `vercel.json`, `requirements.txt` — HTTP-эндпоинт автоподнятия на Vercel.
-- `telegram-bots-pack/` и `telegram-bots-pack-ready.zip` — набор Telegram-ботов 3-в-1 + обложка и описание.
-- `ai-prompts-pack/` и `ai-prompts-pack-ready.zip` — 120 промптов + гайд по промпт-инжинирингу.
-- `ai_responder/` — автоответчик в чат FunPay через Gemini API.
-- `autobump/` — `autobump.py`, `autobump_local.ps1`, `autobump_local.bat`, `README.md`, `requirements.txt`.
+- `GEMINI.md` — обязательные правила проекта.
+- `PROJECT_MAP.md` — текущая карта проекта.
+- `api/bump.py`, `api/respond.py`, `autobump/autobump.py` — облачный и локальный автобамп/автоответчик.
+- `catalog/` — 26 цифровых наборов (исходники + `zips/` + `catbox_urls.json`).
+- `roblox-promo-packs/`, `telegram-bots-pack/`, `telegram-gemini-bot/`, `discord-ai-bot/`, `vibecoding-pack/`, `ai-prompts-pack/`.
+- `reports/` — все аналитические отчёты и аудиты цен.

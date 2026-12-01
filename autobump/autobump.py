@@ -36,6 +36,11 @@ def get_app_data(page_html: str) -> dict:
 def get_active_nodes(session: requests.Session, user_id: int) -> list[str]:
     resp = session.get(f"{BASE_URL}/users/{user_id}/", timeout=20)
     resp.raise_for_status()
+    # Profile page already links each active category via /lots/<node_id>/trade
+    direct_nodes = sorted(set(re.findall(r"https://funpay\.com/lots/(\d+)/trade", resp.text)))
+    if direct_nodes:
+        return direct_nodes
+
     offer_ids = sorted(set(re.findall(r"https://funpay\.com/lots/offer\?id=(\d+)", resp.text)))
     if not offer_ids:
         return []
