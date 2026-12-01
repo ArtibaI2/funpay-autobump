@@ -45,8 +45,14 @@ def run_bump() -> tuple[int, dict]:
     if not nodes:
         return 200, {"ok": True, "user_id": user_id, "raised": [], "message": "No active lots"}
 
-    with ThreadPoolExecutor(max_workers=8) as pool:
-        results = list(pool.map(lambda nid: raise_node(session, nid, csrf_token), nodes))
+    def _safe_raise(nid: str) -> str:
+        try:
+            return raise_node(session, nid, csrf_token)
+        except Exception as exc:
+            return f"node {nid}: error ({exc})"
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results = list(pool.map(_safe_raise, nodes))
 
     return 200, {"ok": True, "user_id": user_id, "raised": results}
 
